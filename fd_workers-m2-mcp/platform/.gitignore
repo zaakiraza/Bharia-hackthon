@@ -1,0 +1,7 @@
+tests/.snapshot/
+node_modules/
+data/
+web/dist/
+*.log
+!ops/incident-logs/*.log
+hidden-results.json

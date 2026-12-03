@@ -1,0 +1,63 @@
+LMA 2
+# Last Mile sprite atlas
+sheet lastmile.png 256 217
+frames 28
+@ 3 5y 1f g o -
+@ k 3g 1f 3c 1c r
+@ o 14 5j g g -
+@ p 1o 5j g g r
+@ l 2q 4t g o -
+@ j 3i 5j 9 8 -
+@ 2 36 5j 9 8 -
+@ 8 2q 5j c a -
+@ q 27 5j g g -
+@ e 1n 4t g o -
+@ b 1 4t g o -
+@ 6 5e 4t g g -
+@ m k 5j g g -
+@ 0 4w 1f g o -
+@ 9 5w 4t g g -
+@ f 27 4t g o -
+@ 4 4a 4t g g -
+@ 5 4u 4t g g r
+@ r 3q 4t g o -
+@ g 6e 4t g g -
+@ i 1 5j g g -
+@ 1 5f 1f g o -
+@ 7 1 1f 3c 1c -
+@ h 1 1 5k 1c -
+@ c l 4t g o -
+@ d 14 4t g o -
+@ a 6i 1f g o -
+@ n 38 4t g o -
+
+names
+c=courier_s_0
+k=banner_pause
+j=heart
+h=banner_win
+b=courier_n_1
+0=courier_w_2
+9=pavement
+l=courier_s_1
+6=depot
+q=cone
+1=courier_s_2
+i=door_target
+7=banner_lose
+4=wall
+a=courier_e_1
+2=heart_empty
+f=courier_n_0
+d=courier_e_0
+5=door_done
+o=road
+8=parcel
+g=door
+n=courier_e_2
+m=drone_1
+r=courier_w_1
+3=courier_w_0
+p=drone_0
+e=courier_n_2
+end

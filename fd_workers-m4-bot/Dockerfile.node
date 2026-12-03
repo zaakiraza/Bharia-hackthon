@@ -1,0 +1,10 @@
+# Protected file: the checker restores it before every build.
+FROM node:20-alpine
+WORKDIR /bot
+COPY package.json package-lock.json* ./
+RUN npm ci --omit=dev 2>/dev/null || npm install --omit=dev
+COPY . .
+USER node
+ENV PORT=8080
+EXPOSE 8080
+CMD ["node", "bot.js"]

@@ -1,0 +1,7 @@
+{
+  "name": "drone-yard-bot",
+  "private": true,
+  "type": "module",
+  "scripts": { "sim": "node sim/sim.mjs" },
+  "engines": { "node": ">=20" }
+}

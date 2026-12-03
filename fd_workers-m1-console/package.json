@@ -1,0 +1,33 @@
+{
+  "name": "lastmile-platform",
+  "version": "7.2.0",
+  "private": true,
+  "description": "Last Mile Logistics platform: merchants, shipments, dispatch, routes, delivery, billing, payouts, support",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "concurrently -k -n api,web \"node --watch server/index.js\" \"vite\"",
+    "build": "vite build",
+    "seed": "node seed/build.js",
+    "test": "vitest run tests",
+    "e2e": "node tests/e2e/run.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.0.3",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "concurrently": "^10.0.6",
+    "prettier": "^3.3.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0",
+    "supertest": "^7.3.1",
+    "vite": "^6.4.5",
+    "vitest": "^3.2.7"
+  }
+}

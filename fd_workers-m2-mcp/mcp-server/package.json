@@ -1,0 +1,18 @@
+{
+  "name": "lastmile-partner-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MCP server for the Last Mile partner API",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "^4.6.7"
+  }
+}

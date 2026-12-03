@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rider Ledger · cash book for COD delivery riders</title>
+  <meta name="description" content="Track cash-on-delivery collections, handovers, expenses and pay. Know before you reach the depot whether your cash matches." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23e8590c'/%3E%3Cpath d='M8 9h16M8 15h16M8 21h10' stroke='%23fbf7ef' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">≡</span>
+      <div>
+        <h1>Rider Ledger</h1>
+        <p class="tag">The cash book for cash-on-delivery riders.</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button role="tab" data-view="today" aria-selected="true">Today</button>
+      <button role="tab" data-view="history" aria-selected="false">History</button>
+      <button role="tab" data-view="settings" aria-selected="false">Settings</button>
+      <button type="button" class="lang" data-lang aria-label="Change language / زبان بدلیں" lang="ur">اردو</button>
+    </nav>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <footer class="foot">
+    Data stays on this device (browser storage). Keys: <kbd>D</kbd> delivery · <kbd>F</kbd> failed stop · <kbd>E</kbd> expense · <kbd>H</kbd> handover · <kbd>?</kbd> help
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drone Yard Replay</title>
+<style>
+  :root { --bg:#0b1020; --panel:#141a30; --ink:#e8ecf8; --quiet:#8a93b2; --wall:#3a4468; --crate:#8a6a3a; --grid:#1a2140; --zone:#ff5a5a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.4 system-ui, sans-serif; }
+  .wrap { display:flex; gap:16px; padding:16px; flex-wrap:wrap; justify-content:center; }
+  canvas { background:#0f1530; border-radius:8px; max-width:100%; height:auto; }
+  #stage { width:min(800px, 100vw - 32px); aspect-ratio:1; border-radius:8px; overflow:hidden; background:#0b1020; cursor:grab; display:none; }
+  #stage:active { cursor:grabbing; }
+  body.three #stage { display:block; }
+  body.three #c { display:none; }
+  .side { width:300px; max-width:100%; }
+  .bot { display:flex; align-items:center; gap:8px; padding:6px 8px; border-radius:6px; background:var(--panel); margin-bottom:6px; }
+  .bot.dead { opacity:.4; }
+  .sw { width:12px; height:12px; border-radius:50%; flex:none; }
+  .name { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .hp { width:70px; height:6px; background:#2a3150; border-radius:3px; overflow:hidden; }
+  .hp i { display:block; height:100%; background:#4ade80; }
+  .meta { color:var(--quiet); font-size:12px; }
+  .controls { display:flex; gap:8px; align-items:center; margin:8px 0 12px; flex-wrap:wrap; }
+  button, select { background:var(--panel); color:var(--ink); border:1px solid #2a3150; border-radius:6px; padding:6px 10px; font:inherit; cursor:pointer; }
+  input[type=range] { flex:1; min-width:160px; }
+  .events { height:160px; overflow:auto; font-size:12px; color:var(--quiet); background:var(--panel); border-radius:6px; padding:8px; }
+  .drop { padding:40px; text-align:center; color:var(--quiet); }
+  .banner { font-size:18px; font-weight:600; margin-bottom:8px; }
+  body.stream .side .events, body.stream .controls .file { display:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="stage" title="Drag to turn the yard, scroll to zoom"></div>
+  <canvas id="c" width="800" height="800"></canvas>
+  <div class="side">
+    <div class="banner" id="title">Drone Yard</div>
+    <div class="meta" id="tickInfo">Load a replay to start.</div>
+    <div class="controls">
+      <button id="play">Play</button>
+      <select id="speed"><option value="5">0.5x</option><option value="10" selected>1x</option><option value="20">2x</option><option value="40">4x</option></select>
+      <input type="range" id="scrub" min="0" max="0" value="0">
+      <label class="file"><input type="file" id="file" accept=".json" hidden><button onclick="document.getElementById('file').click()">Open file</button></label>
+    </div>
+    <div id="bots"></div>
+    <div class="events" id="events"></div>
+  </div>
+</div>
+<script src="drone-scene.js"></script>
+<script>
+/* Usage: index.html?replay=<url>&names=<url of {"alias":"Team name"}>&autoplay=1&stream=1&flat=1 (flat: the 2D board) */
+const COLORS = ["#3d7bff","#ff7a3d","#a66bff","#2ec4a6","#ff4f8b","#c6d13a","#36c5f0","#f2b33d"];
+const PICK = { ammo:"#facc15", repair:"#4ade80", shield:"#60a5fa" };
+const q = new URLSearchParams(location.search);
+if (q.get("stream") === "1") document.body.classList.add("stream");
+const c = document.getElementById("c"), g = c.getContext("2d");
+let R = null, names = {}, i = 0, playing = false, timer = null, wallSet = null, scene = null;
+const webgl = (() => { try { return !!document.createElement("canvas").getContext("webgl2"); } catch { return false; } })();
+const use3d = window.DroneScene && webgl && q.get("flat") !== "1";
+if (use3d) document.body.classList.add("three");
+
+async function load(url) { const r = await fetch(url); if (!r.ok) throw new Error(r.status); return r.json(); }
+function start(replay) {
+  R = replay; i = 0; wallSet = R.map.walls;
+  document.getElementById("scrub").max = R.frames.length - 1;
+  document.getElementById("title").textContent = `Drone Yard · ${R.map.name} · seed ${R.seed}`;
+  if (use3d) { scene?.dispose(); scene = new window.DroneScene(document.getElementById("stage"), R, { label: (a) => names[a] ?? a }); }
+  draw();
+  if (q.get("autoplay") === "1") toggle();
+}
+const label = (b) => names[b.alias] ?? b.alias;
+
+function draw() {
+  if (!R) return;
+  const f = R.frames[i];
+  if (scene) scene.show(i); else board(f);
+  panel(f);
+}
+function board(f) {
+  const W = R.map.width, H = R.map.height, s = Math.floor(Math.min(c.width / W, c.height / H));
+  g.clearRect(0, 0, c.width, c.height);
+  g.fillStyle = "#1a2140";
+  for (let x = 0; x <= W; x++) g.fillRect(x * s, 0, 1, H * s);
+  for (let y = 0; y <= H; y++) g.fillRect(0, y * s, W * s, 1);
+  // zone: shade outside the circle
+  g.save(); g.beginPath(); g.rect(0, 0, W * s, H * s);
+  g.arc((f.zone.cx + .5) * s, (f.zone.cy + .5) * s, Math.max(f.zone.radius, 0) * s, 0, Math.PI * 2, true);
+  g.fillStyle = "rgba(255,90,90,.16)"; g.fill("evenodd"); g.restore();
+  g.strokeStyle = "rgba(255,90,90,.8)"; g.lineWidth = 2; g.beginPath();
+  g.arc((f.zone.cx + .5) * s, (f.zone.cy + .5) * s, Math.max(f.zone.radius, 0) * s, 0, Math.PI * 2); g.stroke();
+  g.fillStyle = "#3a4468"; for (const [x, y] of wallSet) g.fillRect(x * s, y * s, s, s);
+  g.fillStyle = "#8a6a3a"; for (const [x, y] of f.crates) g.fillRect(x * s + 2, y * s + 2, s - 4, s - 4);
+  for (const p of f.pickups) { g.fillStyle = PICK[p.type]; g.beginPath(); g.arc((p.x + .5) * s, (p.y + .5) * s, s * .25, 0, 7); g.fill(); }
+  for (const sh of f.shots) {
+    const k = R.bots.findIndex((b) => b.id === sh.by);
+    g.strokeStyle = COLORS[k % 8]; g.globalAlpha = sh.hit ? 1 : .4; g.lineWidth = 2; g.beginPath();
+    g.moveTo((sh.from[0] + .5) * s, (sh.from[1] + .5) * s); g.lineTo((sh.to[0] + .5) * s, (sh.to[1] + .5) * s); g.stroke(); g.globalAlpha = 1;
+  }
+  f.bots.forEach((b, k) => {
+    if (!b.alive) return;
+    const cx = (b.x + .5) * s, cy = (b.y + .5) * s;
+    g.fillStyle = COLORS[k % 8]; g.beginPath(); g.arc(cx, cy, s * .42, 0, 7); g.fill();
+    if (b.shield) { g.strokeStyle = "#bfdbfe"; g.lineWidth = 2; g.beginPath(); g.arc(cx, cy, s * .58, 0, 7); g.stroke(); }
+    if (b.frozen) { g.strokeStyle = "#fff"; g.setLineDash([3, 3]); g.beginPath(); g.arc(cx, cy, s * .5, 0, 7); g.stroke(); g.setLineDash([]); }
+    g.fillStyle = "#2a3150"; g.fillRect(b.x * s, b.y * s - 5, s, 3);
+    g.fillStyle = "#4ade80"; g.fillRect(b.x * s, b.y * s - 5, s * Math.max(b.hp, 0) / 100, 3);
+  });
+}
+function panel(f) {
+  document.getElementById("tickInfo").textContent = `Tick ${f.tick} of ${R.frames.at(-1).tick} · ${f.bots.filter((b) => b.alive).length} alive`;
+  document.getElementById("scrub").value = i;
+  document.getElementById("bots").innerHTML = f.bots.map((b, k) => {
+    const meta = R.bots[k];
+    const pl = R.result.placings.find((p) => p.id === b.id);
+    const done = i === R.frames.length - 1;
+    return `<div class="bot ${b.alive ? "" : "dead"}"><span class="sw" style="background:${COLORS[k % 8]}"></span>
+      <span class="name">${done ? "#" + pl.place + " " : ""}${label(meta)}</span>
+      <span class="meta">${b.ammo}a</span><span class="hp"><i style="width:${Math.max(b.hp, 0)}%"></i></span></div>`;
+  }).join("");
+  if (f.events.length) {
+    const ev = document.getElementById("events");
+    const nm = (id) => { const k = R.bots.findIndex((b) => b.id === id); return k < 0 ? id : label(R.bots[k]); };
+    for (const e of f.events) ev.insertAdjacentHTML("afterbegin", `<div>${f.tick}: ${e.replace(/\bb[0-9a-z]{2,3}\b/g, nm)}</div>`);
+  }
+}
+function step() { if (i < R.frames.length - 1) { i++; draw(); } else toggle(false); }
+function toggle(on = !playing) {
+  playing = on; document.getElementById("play").textContent = playing ? "Pause" : "Play";
+  clearInterval(timer); if (playing) timer = setInterval(step, 1000 / Number(document.getElementById("speed").value));
+}
+document.getElementById("play").onclick = () => toggle();
+document.getElementById("speed").onchange = () => playing && toggle(true);
+document.getElementById("scrub").oninput = (e) => { i = Number(e.target.value); document.getElementById("events").innerHTML = ""; draw(); };
+document.getElementById("file").onchange = async (e) => start(JSON.parse(await e.target.files[0].text()));
+(async () => {
+  try {
+    if (q.get("names")) names = await load(q.get("names"));
+    if (q.get("replay")) start(await load(q.get("replay")));
+    else document.getElementById("tickInfo").textContent = "Open a replay file, or pass ?replay=<url>.";
+  } catch (e) { document.getElementById("tickInfo").textContent = "Could not load replay: " + e.message; }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+2026-12-01T04:39:07Z INFO  booking.create ok ms=81
+2026-12-01T05:20:32Z INFO  route.build ok ms=34
+2026-12-01T05:35:18Z INFO  route.build ok ms=81
+2026-12-01T07:57:39Z INFO  route.build ok ms=115
+2026-12-01T09:59:51Z INFO  pod.complete ok ms=104
+2026-12-01T10:05:57Z INFO  invoice.issue ok ms=135
+2026-12-01T11:09:19Z INFO  route.build ok ms=14
+2026-12-01T14:20:25Z INFO  dispatch.assign ok ms=72
+2026-12-01T15:32:46Z INFO  booking.create ok ms=95
+2026-12-01T16:36:53Z INFO  route.build ok ms=133
+2026-12-01T16:49:28Z INFO  route.build ok ms=69
+2026-12-01T17:06:00Z INFO  invoice.issue ok ms=133
+2026-12-01T17:07:32Z INFO  invoice.issue ok ms=133
+2026-12-01T17:45:23Z INFO  pod.complete ok ms=126
+2026-12-02T06:41:29Z INFO  route.build ok ms=133
+2026-12-02T08:53:00Z INFO  pod.complete ok ms=16
+2026-12-02T09:00:01Z INFO  rate_card.save merchant=MER-0003 version=7 cache.clear key=rate_cards:all
+2026-12-02T09:00:02Z INFO  pricing.quote merchant=MER-0003 card_version=6 (latest=7)
+2026-12-02T09:58:16Z INFO  dispatch.assign ok ms=132
+2026-12-02T10:58:16Z INFO  route.build ok ms=115
+2026-12-02T11:32:51Z INFO  invoice.issue ok ms=119
+2026-12-02T11:40:05Z INFO  settings.save cutoff_standard=14:00 cache.clear key=holidays
+2026-12-02T11:56:54Z INFO  dispatch.assign ok ms=39
+2026-12-02T13:05:09Z INFO  booking.create promised=next_day cutoff_in_effect=12:00
+2026-12-02T13:59:32Z INFO  invoice.issue ok ms=140
+2026-12-02T14:19:51Z INFO  route.build ok ms=136
+2026-12-02T14:44:43Z INFO  invoice.issue ok ms=128
+2026-12-02T15:30:27Z INFO  invoice.issue ok ms=59
+2026-12-02T15:39:30Z INFO  invoice.issue ok ms=44
+2026-12-02T15:59:16Z INFO  route.build ok ms=110
+2026-12-02T16:01:14Z INFO  route.build ok ms=41
+2026-12-02T17:03:56Z INFO  route.build ok ms=34
+2026-12-03T05:41:57Z INFO  pod.complete ok ms=135
+2026-12-03T06:00:42Z INFO  pod.complete ok ms=133
+2026-12-03T06:10:07Z WARN  sms.send to=0300*****67 attempt=1 status=failed err=number_disconnected next_retry=60s
+2026-12-03T06:10:14Z WARN  sms.send to=0300*****67 attempt=2 status=failed err=number_disconnected next_retry=60s
+2026-12-03T06:10:21Z WARN  sms.send to=0300*****67 attempt=3 status=failed err=number_disconnected next_retry=60s
+2026-12-03T06:10:28Z WARN  sms.send to=0300*****67 attempt=4 status=failed err=number_disconnected next_retry=60s
+2026-12-03T06:10:35Z WARN  sms.send to=0300*****67 attempt=5 status=failed err=number_disconnected next_retry=60s
+2026-12-03T06:11:03Z WARN  sms.send to=0300*****67 attempt=9 status=failed err=number_disconnected next_retry=60s
+2026-12-03T06:11:10Z WARN  sms.send to=0300*****67 attempt=10 status=failed err=number_disconnected next_retry=60s
+2026-12-03T06:11:17Z WARN  sms.send to=0300*****67 attempt=11 status=failed err=number_disconnected next_retry=60s
+2026-12-03T06:11:42Z WARN  sms.send to=0300*****67 attempt=6 status=failed err=number_disconnected next_retry=60s
+2026-12-03T06:11:49Z WARN  sms.send to=0300*****67 attempt=7 status=failed err=number_disconnected next_retry=60s
+2026-12-03T06:11:56Z WARN  sms.send to=0300*****67 attempt=8 status=failed err=number_disconnected next_retry=60s
+2026-12-03T06:12:24Z WARN  sms.send to=0300*****67 attempt=12 status=failed err=number_disconnected next_retry=60s
+2026-12-03T06:12:31Z WARN  sms.send to=0300*****67 attempt=13 status=failed err=number_disconnected next_retry=60s
+2026-12-03T06:12:38Z WARN  sms.send to=0300*****67 attempt=14 status=failed err=number_disconnected next_retry=60s
+2026-12-03T06:12:45Z WARN  sms.send to=0300*****67 attempt=15 status=failed err=number_disconnected next_retry=60s
+2026-12-03T06:12:52Z WARN  sms.send to=0300*****67 attempt=16 status=failed err=number_disconnected next_retry=60s
+2026-12-03T06:12:59Z WARN  sms.send to=0300*****67 attempt=17 status=failed err=number_disconnected next_retry=60s
+2026-12-03T06:13:06Z WARN  sms.send to=0300*****67 attempt=18 status=failed err=number_disconnected next_retry=60s
+2026-12-03T06:13:13Z WARN  sms.send to=0300*****67 attempt=19 status=failed err=number_disconnected next_retry=60s
+2026-12-03T06:13:20Z WARN  sms.send to=0300*****67 attempt=20 status=failed err=number_disconnected next_retry=60s
+2026-12-03T06:13:27Z WARN  sms.send to=0300*****67 attempt=21 status=failed err=number_disconnected next_retry=60s
+2026-12-03T06:13:34Z WARN  sms.send to=0300*****67 attempt=22 status=failed err=number_disconnected next_retry=60s
+2026-12-03T06:13:41Z WARN  sms.send to=0300*****67 attempt=23 status=failed err=number_disconnected next_retry=60s
+2026-12-03T06:14:02Z WARN  sms.send to=0300*****67 attempt=26 status=failed err=number_disconnected next_retry=60s
+2026-12-03T06:14:09Z WARN  sms.send to=0300*****67 attempt=27 status=failed err=number_disconnected next_retry=60s
+2026-12-03T06:14:16Z WARN  sms.send to=0300*****67 attempt=28 status=failed err=number_disconnected next_retry=60s
+2026-12-03T06:14:23Z WARN  sms.send to=0300*****67 attempt=29 status=failed err=number_disconnected next_retry=60s
+2026-12-03T06:14:48Z WARN  sms.send to=0300*****67 attempt=24 status=failed err=number_disconnected next_retry=60s
+2026-12-03T06:14:55Z WARN  sms.send to=0300*****67 attempt=25 status=failed err=number_disconnected next_retry=60s
+2026-12-03T06:15:05Z WARN  sms.send to=0300*****67 attempt=35 status=failed err=number_disconnected next_retry=60s
+2026-12-03T06:15:30Z WARN  sms.send to=0300*****67 attempt=30 status=failed err=number_disconnected next_retry=60s
+2026-12-03T06:15:37Z WARN  sms.send to=0300*****67 attempt=31 status=failed err=number_disconnected next_retry=60s
+2026-12-03T06:15:44Z WARN  sms.send to=0300*****67 attempt=32 status=failed err=number_disconnected next_retry=60s
+2026-12-03T06:15:51Z WARN  sms.send to=0300*****67 attempt=33 status=failed err=number_disconnected next_retry=60s
+2026-12-03T06:15:58Z WARN  sms.send to=0300*****67 attempt=34 status=failed err=number_disconnected next_retry=60s
+2026-12-03T06:16:12Z WARN  sms.send to=0300*****67 attempt=36 status=failed err=number_disconnected next_retry=60s
+2026-12-03T06:16:19Z WARN  sms.send to=0300*****67 attempt=37 status=failed err=number_disconnected next_retry=60s
+2026-12-03T06:16:26Z WARN  sms.send to=0300*****67 attempt=38 status=failed err=number_disconnected next_retry=60s
+2026-12-03T06:16:33Z WARN  sms.send to=0300*****67 attempt=39 status=failed err=number_disconnected next_retry=60s
+2026-12-03T06:16:40Z WARN  sms.send to=0300*****67 attempt=40 status=failed err=number_disconnected next_retry=60s
+2026-12-03T06:28:05Z INFO  booking.create ok ms=8
+2026-12-03T06:50:19Z INFO  route.build ok ms=137
+2026-12-03T08:05:42Z INFO  invoice.issue ok ms=48
+2026-12-03T08:28:27Z INFO  dispatch.assign ok ms=130
+2026-12-03T09:06:47Z INFO  dispatch.assign ok ms=113
+2026-12-03T09:29:28Z INFO  booking.create ok ms=139
+2026-12-03T11:37:38Z INFO  dispatch.assign ok ms=137
+2026-12-03T11:37:59Z INFO  route.build ok ms=29
+2026-12-03T12:42:53Z INFO  booking.create ok ms=82
+2026-12-03T13:02:17Z INFO  route.build ok ms=99
+2026-12-03T13:50:15Z INFO  dispatch.assign ok ms=38
+2026-12-03T15:46:34Z INFO  dispatch.assign ok ms=65
+2026-12-04T04:12:02Z INFO  dispatch.assign ok ms=20
+2026-12-04T04:53:41Z INFO  pod.complete ok ms=98
+2026-12-04T05:31:36Z INFO  invoice.issue ok ms=51
+2026-12-04T06:10:24Z INFO  dispatch.assign ok ms=77
+2026-12-04T06:37:13Z INFO  route.build ok ms=119
+2026-12-04T06:41:13Z INFO  route.build ok ms=140
+2026-12-04T09:43:28Z INFO  pod.complete ok ms=91
+2026-12-04T10:00:24Z INFO  booking.create ok ms=26
+2026-12-04T10:02:03Z WARN  shipments.list sort=status page=3 per_page=25 repeated_ids=3 missing_expected=2
+2026-12-04T10:02:04Z WARN  shipments.list sort=status page=4 per_page=25 repeated_ids=3 missing_expected=2
+2026-12-04T10:24:33Z INFO  dispatch.assign ok ms=58
+2026-12-04T10:34:55Z INFO  invoice.issue ok ms=28
+2026-12-04T11:55:30Z INFO  dispatch.assign ok ms=13
+2026-12-04T13:21:38Z INFO  invoice.issue ok ms=67
+2026-12-04T14:20:00Z WARN  webhook.deliver id=WH-900 status=401 reason=signature_mismatch_reported_by_receiver
+2026-12-04T14:21:00Z WARN  webhook.deliver id=WH-901 status=401 reason=signature_mismatch_reported_by_receiver
+2026-12-04T14:22:00Z WARN  webhook.deliver id=WH-902 status=401 reason=signature_mismatch_reported_by_receiver
+2026-12-04T14:23:00Z WARN  webhook.deliver id=WH-903 status=401 reason=signature_mismatch_reported_by_receiver
+2026-12-04T14:24:00Z WARN  webhook.deliver id=WH-904 status=401 reason=signature_mismatch_reported_by_receiver
+2026-12-04T14:45:35Z INFO  booking.create ok ms=110
+2026-12-04T15:00:00Z INFO  webhook.test url=https://hooks.example-merchant.pk/lm resolved=10.0.3.9 result=ok
+2026-12-04T16:01:32Z INFO  booking.create ok ms=129
+2026-12-05T05:39:35Z INFO  pod.complete ok ms=62
+2026-12-05T05:50:06Z INFO  pod.complete ok ms=119
+2026-12-05T05:56:41Z INFO  invoice.issue ok ms=92
+2026-12-05T06:06:48Z INFO  booking.create ok ms=99
+2026-12-05T08:01:00Z ERROR migrate 010_indexes.sql failed: no such column: courier_id
+2026-12-05T08:01:01Z ERROR server did not start: migration failed
+2026-12-05T08:29:20Z INFO  dispatch.assign ok ms=140
+2026-12-05T08:29:49Z INFO  invoice.issue ok ms=114
+2026-12-05T10:19:22Z INFO  dispatch.assign ok ms=52
+2026-12-05T10:34:01Z INFO  dispatch.assign ok ms=98
+2026-12-05T11:28:33Z INFO  booking.create ok ms=78
+2026-12-05T12:20:37Z INFO  pod.complete ok ms=24
+2026-12-05T13:18:17Z INFO  route.build ok ms=41
+2026-12-05T15:51:41Z INFO  dispatch.assign ok ms=35
+2026-12-05T17:06:14Z INFO  dispatch.assign ok ms=9
+2026-12-05T17:10:35Z INFO  pod.complete ok ms=63
+2026-12-06T04:18:18Z INFO  pod.complete ok ms=39
+2026-12-06T04:19:06Z INFO  booking.create ok ms=97
+2026-12-06T05:02:33Z INFO  dispatch.assign ok ms=98
+2026-12-06T08:04:26Z INFO  booking.create ok ms=73
+2026-12-06T08:49:20Z INFO  invoice.issue ok ms=13
+2026-12-06T08:59:10Z INFO  pod.complete ok ms=74
+2026-12-06T09:49:38Z INFO  invoice.issue ok ms=17
+2026-12-06T10:00:06Z INFO  booking.create ok ms=68
+2026-12-06T10:20:13Z INFO  route.build ok ms=126
+2026-12-06T10:43:43Z INFO  booking.create ok ms=103
+2026-12-06T12:21:35Z INFO  dispatch.assign ok ms=22
+2026-12-06T15:07:39Z INFO  dispatch.assign ok ms=39
+2026-12-06T15:11:00Z WARN  route R-2231 stops=9 first_stop_eta_error_min=0 last_stop_eta_error_min=63
+2026-12-06T15:12:00Z WARN  route R-2232 stops=9 first_stop_eta_error_min=0 last_stop_eta_error_min=55
+2026-12-06T15:20:00Z WARN  route R-2240 stops=9 first_stop_eta_error_min=0 last_stop_eta_error_min=63
+2026-12-06T17:22:47Z INFO  booking.create ok ms=119
+2026-12-06T17:32:24Z INFO  pod.complete ok ms=82
+2026-12-07T04:17:30Z INFO  route.build ok ms=114
+2026-12-07T04:42:40Z INFO  booking.create ok ms=70
+2026-12-07T08:20:40Z INFO  dispatch.assign ok ms=30
+2026-12-07T08:50:14Z INFO  dispatch.assign ok ms=13
+2026-12-07T09:10:03Z INFO  auth.refresh user=dispatch0@lastmile.pk sid=S300 grace_check=expired reason=within_grace
+2026-12-07T09:17:03Z INFO  auth.refresh user=dispatch1@lastmile.pk sid=S301 grace_check=expired reason=within_grace
+2026-12-07T09:24:03Z INFO  auth.refresh user=dispatch2@lastmile.pk sid=S302 grace_check=expired reason=within_grace
+2026-12-07T09:31:03Z INFO  auth.refresh user=dispatch3@lastmile.pk sid=S303 grace_check=expired reason=within_grace
+2026-12-07T09:38:03Z INFO  auth.refresh user=dispatch4@lastmile.pk sid=S304 grace_check=expired reason=within_grace
+2026-12-07T09:45:03Z INFO  auth.refresh user=dispatch5@lastmile.pk sid=S305 grace_check=expired reason=within_grace
+2026-12-07T10:15:42Z INFO  invoice.issue ok ms=64
+2026-12-07T11:03:43Z INFO  dispatch.assign ok ms=138
+2026-12-07T13:08:26Z INFO  pod.complete ok ms=106
+2026-12-07T13:41:01Z INFO  pod.complete ok ms=116
+2026-12-07T14:45:43Z INFO  route.build ok ms=109
+2026-12-07T16:08:34Z INFO  dispatch.assign ok ms=15
+2026-12-07T16:14:53Z INFO  route.build ok ms=78
+2026-12-07T17:09:45Z INFO  invoice.issue ok ms=100
+2026-12-07T17:11:02Z INFO  route.build ok ms=139
+2026-12-07T17:16:40Z INFO  pod.complete ok ms=89
+2026-12-07T23:00:00Z INFO  payout.run week=2026-W49 courier=CR-0041 on_time_pct=95 bonus=applied delivered=19 on_time=18
+2026-12-07T23:00:01Z INFO  payout.run week=2026-W49 courier=CR-0042 on_time_pct=95 bonus=applied delivered=20 on_time=19
+2026-12-08T04:22:44Z INFO  route.build ok ms=112
+2026-12-08T04:34:54Z INFO  dispatch.assign ok ms=86
+2026-12-08T05:09:21Z INFO  invoice.issue ok ms=74
+2026-12-08T06:40:09Z INFO  invoice.issue ok ms=132
+2026-12-08T06:57:18Z INFO  pod.complete ok ms=81
+2026-12-08T08:02:42Z INFO  route.build ok ms=56
+2026-12-08T09:08:12Z INFO  invoice.issue ok ms=10
+2026-12-08T09:34:08Z INFO  pod.complete ok ms=33
+2026-12-08T09:55:23Z INFO  dispatch.assign ok ms=99
+2026-12-08T10:05:00Z ERROR GET /api/shipments 500 request_id=R7000 message="something went wrong" body_logged=true
+2026-12-08T10:06:00Z ERROR GET /api/shipments 500 request_id=R7001 message="something went wrong" body_logged=true
+2026-12-08T10:07:00Z ERROR GET /api/shipments 500 request_id=R7002 message="something went wrong" body_logged=true
+2026-12-08T10:08:00Z ERROR GET /api/shipments 500 request_id=R7003 message="something went wrong" body_logged=true
+2026-12-08T11:40:35Z INFO  invoice.issue ok ms=129
+2026-12-08T13:02:24Z INFO  invoice.issue ok ms=140
+2026-12-08T16:02:05Z INFO  dispatch.assign ok ms=84
+2026-12-08T16:41:32Z INFO  dispatch.assign ok ms=34
+2026-12-08T16:43:19Z INFO  route.build ok ms=56
